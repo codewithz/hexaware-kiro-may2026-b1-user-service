@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Javadoc on Save",
+  "description": "Automatically invokes the docs-agent to add or update Javadoc, README endpoint tables, and SpringDoc annotations whenever a Java file is saved.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/main/java/**/*.java"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Invoke the docs-agent sub-agent to review this file and add or update Javadoc for all public classes and methods. Update README.md if any REST endpoints were added or modified. Add SpringDoc OpenAPI annotations to controllers if missing. Use invokeSubAgent with the docs-agent."
+  }
+}

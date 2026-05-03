@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Auto-Document Java Changes",
+  "description": "Triggers the docs agent whenever a Java file is saved to review and add/update Javadoc for public classes and methods, update README endpoint tables, and add SpringDoc OpenAPI annotations to controllers.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/main/java/**/*.java"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review this Java file and add or update Javadoc for all public classes and methods. Update README.md if any REST endpoints were added or modified. Add SpringDoc OpenAPI annotations to controllers if missing. Use the docs-agent for this task."
+  }
+}

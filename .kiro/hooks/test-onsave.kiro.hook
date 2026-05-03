@@ -1,0 +1,15 @@
+{
+  "name": "Test on New Class",
+  "description": "Proposes a test skeleton when a new Java class is created in the main source directory. Shows a plan and waits for approval before writing any files.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/main/java/**/*.java"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "@test-generator-agent A new Java class was just created. Read the new class and identify what type it is: Service class (generate unit tests with Mockito), Controller class (generate MockMvc integration tests), Repository class (generate Testcontainers integration tests), Entity or DTO class (skip — no tests needed), or Utility class (generate unit tests). Then propose a test plan: show the proposed test file path and list the test method names you intend to write using the should[Behaviour]_when[Condition] naming convention from testing-standards.md. Ask the developer to confirm before creating any files. Only write the test file after the developer types 'yes'. After writing, run mvn test -Dtest=[TestClassName] -q and report the results."
+  }
+}

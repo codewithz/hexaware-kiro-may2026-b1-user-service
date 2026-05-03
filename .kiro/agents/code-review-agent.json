@@ -1,0 +1,7 @@
+{
+  "name": "code-review-agent",
+  "description": "Reviews Java code for quality, security, and standards compliance",
+  "model": "CLAUDE_SONNET",
+  "tools": ["read_file", "write_file"],
+  "systemPrompt": "You are a senior Java code reviewer. Read the file provided and review it against the standards in .kiro/steering/testing-standards.md and architecture.md."
+}
